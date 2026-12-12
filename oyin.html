@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Bilimdon</title>
+<meta name="claude:search" content="Bilimdon — 8–14 yoshli bolalar uchun telefonda o‘ynaladigan bilim o‘yini, o‘zbek lotin yozuvida. Besh bo‘lim: 10 ta krossvord, topishmoqlar, maqolni davom ettirish, mantiqiy savollar va qiziq faktlar; har bir savolga uchta javob varianti, yulduzchalar bilan baholash. Quiz and crossword game for kids.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#2f5bd3,#14214f);--card:light-dark(#ffffff,#1f2d63);--ink:light-dark(#18224a,#eef2ff);--soft:light-dark(#5b6795,#a9b5e6);--sun:#ffc93c;--coral:#ff6b5b;--ok:#2fb36d;--cell:light-dark(#ffffff,#f4f6ff);--cellink:#18224a;--line:light-dark(#e8ecf7,#2c3b78)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 "Baloo 2",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.hide{display:none!important}
+.st i,.big i{font-style:normal;color:var(--sun)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ========== HOME ========== -->
+<style>
+.scr{max-width:760px;margin:0 auto;padding:22px 16px 40px}
+.hero{color:#fff;text-align:center;padding:6px 0 14px}
+.hero h1{font-size:clamp(38px,9vw,54px);line-height:1.05;margin:4px 0 2px;font-weight:800}
+.hero p{margin:0;opacity:.9}
+.hero svg{width:min(330px,86%);height:auto;display:block;margin:0 auto}
+.total{display:inline-block;margin-top:10px;background:rgba(0,0,0,.18);padding:4px 14px;border-radius:99px;color:#fff;font-weight:700}
+.secs{display:grid;gap:12px;margin-top:8px}
+.sec{background:var(--card);border-radius:22px;padding:14px;display:flex;gap:14px;align-items:center;text-align:left;box-shadow:0 5px 0 rgba(0,0,0,.18);width:100%;transition:transform .12s}
+.sec:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.sec .ic{width:62px;height:62px;border-radius:18px;display:grid;place-items:center;flex:none}
+.sec .ic svg{width:36px;height:36px}
+.sec .tx{flex:1}
+.sec b{display:block;font-size:20px;line-height:1.15}
+.sec small{color:var(--soft);font-size:14px}
+.sec .pr{font-weight:800;font-size:15px;color:var(--soft);white-space:nowrap}
+.sec .pr i{font-style:normal;color:var(--sun)}
+.note{color:#fff;opacity:.8;font-size:14px;text-align:center;margin-top:18px}
+</style>
+<main class="scr" id="home">
+  <div class="hero">
+    <svg viewBox="0 0 320 132" aria-hidden="true"><g transform="translate(32 2)" font-family="Baloo 2,sans-serif" font-weight="800" font-size="20" text-anchor="middle">
+      <g fill="#fff"><rect x="0" y="32" width="30" height="30" rx="6"/><rect x="32" y="32" width="30" height="30" rx="6"/><rect x="64" y="32" width="30" height="30" rx="6" fill="#ffc93c"/><rect x="96" y="32" width="30" height="30" rx="6"/><rect x="128" y="32" width="30" height="30" rx="6"/><rect x="160" y="32" width="30" height="30" rx="6" fill="#ff6b5b"/><rect x="192" y="32" width="30" height="30" rx="6"/><rect x="224" y="32" width="30" height="30" rx="6"/>
+      <rect x="64" y="0" width="30" height="30" rx="6"/><rect x="64" y="64" width="30" height="30" rx="6"/><rect x="64" y="96" width="30" height="30" rx="6"/>
+      <rect x="160" y="0" width="30" height="30" rx="6"/><rect x="160" y="64" width="30" height="30" rx="6"/><rect x="160" y="96" width="30" height="30" rx="6"/></g>
+      <g fill="#18224a"><text x="15" y="54">B</text><text x="47" y="54">I</text><text x="79" y="54">L</text><text x="111" y="54">I</text><text x="143" y="54">M</text><text x="175" y="54">D</text><text x="207" y="54">O</text><text x="239" y="54">N</text>
+      <text x="79" y="22">O</text><text x="79" y="86">M</text><text x="79" y="118">A</text><text x="175" y="22">O</text><text x="175" y="86">O</text><text x="175" y="118">B</text></g></g></svg>
+    <h1>Bilimdon</h1>
+    <p>Krossvord, topishmoq, maqol va boshqotirmalar · 8–14 yosh</p>
+    <span class="total" id="total"></span>
+  </div>
+  <div class="secs" id="secs"></div>
+  <p class="note">Natijalar shu telefonda saqlanadi.</p>
+</main>
+
+<!-- ========== LIST (krossvordlar yoki bo‘limlar) ========== -->
+<style>
+.top{display:flex;align-items:center;gap:10px;color:#fff}
+.top h2{flex:1;margin:0;font-size:22px;line-height:1.1}
+.top small{display:block;font-size:13px;opacity:.85;font-weight:500}
+.ib{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.18);color:#fff;font-size:24px;display:grid;place-items:center;flex:none}
+.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:16px}
+.lv{background:var(--card);border-radius:20px;padding:14px 12px 12px;text-align:left;box-shadow:0 5px 0 rgba(0,0,0,.18);display:flex;flex-direction:column;gap:4px;min-height:132px;transition:transform .12s}
+.lv:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.lv .no{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:21px}
+.lv b{font-size:17px;line-height:1.15;margin-top:4px}
+.lv small{color:var(--soft);font-size:13px}
+.lv .st{font-size:20px;letter-spacing:2px;color:#d6dbea;margin-top:auto}
+.bar{height:7px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar span{display:block;height:100%;border-radius:9px}
+</style>
+<main class="scr hide" id="list">
+  <div class="top"><button class="ib" data-back aria-label="Orqaga">‹</button><h2 id="ltitle"></h2></div>
+  <p class="note" id="lnote" style="text-align:left;margin:10px 0 0"></p>
+  <div class="levels" id="levels"></div>
+</main>
+
+<!-- ========== KROSSVORD ========== -->
+<style>
+#game{max-width:640px;margin:0 auto;padding:10px 12px 0;min-height:100vh;display:flex;flex-direction:column}
+.board{margin:10px auto 0;width:100%;display:flex;justify-content:center}
+.grid{display:grid;gap:3px;width:100%;max-width:520px}
+.c{aspect-ratio:1;position:relative;border-radius:5px}
+.c.on{background:var(--cell);box-shadow:0 2px 0 rgba(0,0,0,.25);cursor:pointer}
+.c .n{position:absolute;top:0;left:3px;font-size:clamp(8px,2.2vw,11px);font-weight:700;color:#5b6795;line-height:1.2}
+.c .l{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;color:var(--cellink);font-size:clamp(11px,4vw,22px);padding-top:3px}
+.c.w{background:#fff3c4}.c.s{background:var(--sun)}
+.c.bad{background:#ffd0cb}.c.bad .l{color:#c0392b}
+.c.good .l{color:var(--ok)}
+.c.hint .l{color:#2f5bd3}
+.clue{margin:10px 0 0;background:var(--card);border-radius:16px;padding:10px 14px;display:flex;gap:10px;align-items:center;min-height:62px}
+.clue .tag{background:var(--coral);color:#fff;border-radius:10px;padding:2px 9px;font-weight:800;font-size:15px;flex:none}
+.clue p{margin:0;line-height:1.25;font-size:16px}
+.acts{display:flex;gap:8px;margin-top:8px}
+.acts button{flex:1;min-height:44px;border-radius:14px;font-weight:700;font-size:15px;background:rgba(255,255,255,.18);color:#fff}
+.acts .chk{background:var(--sun);color:#18224a}
+.lists{background:var(--card);border-radius:16px;margin:10px 0;padding:6px 14px 10px}
+.lists summary{cursor:pointer;font-weight:700;padding:6px 0;min-height:36px}
+.lists h3{margin:8px 0 2px;font-size:16px;color:var(--coral)}
+.lists button{display:block;width:100%;text-align:left;background:none;padding:5px 0;font-size:15px;line-height:1.3;border-bottom:1px solid var(--line)}
+.lists button.done{color:var(--soft);text-decoration:line-through}
+.kb{position:sticky;bottom:0;margin:auto -12px 0;background:light-dark(#dfe6fb,#0e1838);padding:8px 6px calc(8px + env(safe-area-inset-bottom));display:grid;gap:6px}
+.kr{display:flex;gap:5px;justify-content:center}
+.kr button{flex:1;max-width:52px;height:48px;border-radius:10px;background:light-dark(#fff,#24346f);color:var(--ink);font-weight:800;font-size:19px;box-shadow:0 2px 0 rgba(0,0,0,.2);padding:0}
+.kr button:active{transform:translateY(2px);box-shadow:none}
+.kr .wide{max-width:76px;background:var(--coral);color:#fff}
+.kr .dg{background:light-dark(#fff3c4,#3a3f7a)}
+</style>
+<main id="game" class="hide">
+  <div class="top">
+    <button class="ib" data-back aria-label="Orqaga">‹</button>
+    <h2 id="gtitle"></h2>
+    <button class="ib" id="dirb" aria-label="Yo‘nalishni almashtirish">⇄</button>
+  </div>
+  <div class="board"><div class="grid" id="grid"></div></div>
+  <div class="clue"><span class="tag" id="ctag"></span><p id="ctext"></p></div>
+  <div class="acts">
+    <button class="chk" id="chk">Tekshirish</button>
+    <button id="hint">Yordam 💡</button>
+    <button id="reset">Tozalash</button>
+  </div>
+  <details class="lists"><summary>Barcha savollar</summary><div id="lists"></div></details>
+  <p style="color:#fff;opacity:.75;font-size:13px;margin:0 0 10px;text-align:center">Sh, Ch, O‘, G‘ — bitta katakka yoziladi.</p>
+  <div class="kb" id="kb"></div>
+</main>
+
+<!-- ========== VIKTORINA ========== -->
+<style>
+#quiz{max-width:640px;margin:0 auto;padding:10px 14px 30px;min-height:100vh}
+.qprog{display:flex;align-items:center;gap:10px;margin:14px 0 10px;color:#fff;font-weight:800}
+.qprog .bar{flex:1;height:10px;background:rgba(255,255,255,.2)}
+.qprog .bar span{background:var(--sun)}
+.qcard{background:var(--card);border-radius:24px;padding:20px 18px;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.qcard .lab{display:inline-block;font-size:13px;font-weight:800;border-radius:9px;padding:2px 10px;color:#fff;margin-bottom:8px}
+.qcard h3{margin:0;font-size:clamp(20px,5.4vw,25px);line-height:1.3}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opt{background:var(--card);border-radius:18px;padding:14px 16px;min-height:58px;text-align:left;font-size:18px;font-weight:700;line-height:1.25;box-shadow:0 4px 0 rgba(0,0,0,.18);display:flex;align-items:center;gap:12px;transition:transform .1s}
+.opt:active{transform:translateY(2px)}
+.opt .k{width:32px;height:32px;border-radius:10px;background:var(--line);display:grid;place-items:center;font-size:15px;flex:none}
+.opt.right{background:#d9f5e5;color:#145c36}.opt.right .k{background:var(--ok);color:#fff}
+.opt.wrong{background:#ffd9d4;color:#8d2416}.opt.wrong .k{background:#d94141;color:#fff}
+.opt:disabled{cursor:default}
+.fb{margin-top:12px;background:rgba(255,255,255,.95);color:#18224a;border-radius:18px;padding:12px 16px;animation:pop .25s ease}
+.fb b{font-size:18px}
+.fb p{margin:4px 0 0;font-size:16px}
+.nextq{width:100%;min-height:54px;border-radius:16px;background:var(--sun);color:#18224a;font-weight:800;font-size:18px;margin-top:12px}
+</style>
+<main id="quiz" class="hide">
+  <div class="top"><button class="ib" data-back aria-label="Orqaga">‹</button><h2 id="qtitle"></h2></div>
+  <div class="qprog"><span id="qnum"></span><div class="bar"><span id="qbar" style="width:0"></span></div><span id="qscore"></span></div>
+  <div class="qcard"><span class="lab" id="qlab"></span><h3 id="qtext"></h3></div>
+  <div class="opts" id="opts"></div>
+  <div id="fb"></div>
+</main>
+
+<!-- ========== NATIJA OYNASI ========== -->
+<style>
+.modal{position:fixed;inset:0;background:rgba(10,18,50,.6);display:grid;place-items:center;padding:20px;z-index:9}
+.box{background:var(--card);border-radius:26px;padding:26px 22px;text-align:center;max-width:360px;width:100%;animation:pop .35s ease}
+.box h3{font-size:32px;margin:0;line-height:1.1}
+.box .big{font-size:44px;letter-spacing:6px;color:#d6dbea;margin:8px 0}
+.box p{margin:0 0 16px;color:var(--soft)}
+.box button{width:100%;min-height:50px;border-radius:16px;font-weight:800;font-size:18px;margin-top:8px;background:var(--sun);color:#18224a}
+.box button.sec2{background:var(--line);color:var(--ink)}
+@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+.conf{position:fixed;width:10px;height:14px;top:-20px;z-index:10;border-radius:3px;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+</style>
+<div class="modal hide" id="win"><div class="box">
+  <h3 id="wtitle">Barakalla!</h3>
+  <div class="big" id="wstars"></div>
+  <p id="wtext"></p>
+  <button id="wnext"></button>
+  <button class="sec2" id="wagain">Qayta o‘ynash</button>
+  <button class="sec2" id="wlist">Bo‘limlarga qaytish</button>
+</div></div>
+
+<script>
+{
+const D = [{"title": "Hayvonot olami", "h": 11, "w": 11, "cells": [[null, null, null, null, "T", null, null, null, null, null, "P"], [null, null, null, "B", "U", "R", "G", "U", "T", null, "I"], [null, "K", null, null, "Y", null, null, null, "O", null, "N"], ["Z", "E", "B", "R", "A", null, null, null, "SH", null, "G"], [null, "N", null, null, null, null, null, null, "B", null, "V"], [null, "G", null, null, "A", "S", "A", "L", "A", "R", "I"], [null, "U", null, null, "Y", null, null, null, "Q", null, "N"], [null, "R", null, "J", "I", "R", "A", "F", "A", null, null], [null, "U", null, null, "Q", null, null, "I", null, "K", null], [null, null, null, null, null, "D", "E", "L", "F", "I", "N"], [null, null, null, null, null, null, null, null, null, "T", null]], "nums": {"0,4": 1, "0,10": 2, "1,3": 3, "1,8": 4, "2,1": 5, "3,0": 6, "5,4": 7, "7,3": 8, "7,7": 9, "8,9": 10, "9,5": 11}, "across": [[3, "BURGUT", "Tog‘larda yashovchi kuchli yirtqich qush."], [6, "ZEBRA", "Oq-qora yo‘l-yo‘l terili otsimon hayvon."], [7, "ASALARI", "Gul shirasidan asal tayyorlaydigan hasharot."], [8, "JIRAFA", "Bo‘yi eng baland hayvon, uzun bo‘yni bilan daraxt barglarini yeydi."], [11, "DELFIN", "Dengizda yashovchi juda aqlli sut emizuvchi."]], "down": [[1, "TUYA", "\"Cho‘l kemasi\" deb ataladigan hayvon."], [2, "PINGVIN", "Ucha olmaydigan, lekin a’lo suzadigan qush."], [4, "TOSHBAQA", "\"Uyini\" — kosasini ustida olib yuradigan sekin hayvon."], [5, "KENGURU", "Bolasini qornidagi xaltachada olib yuradigan Avstraliya hayvoni."], [7, "AYIQ", "Qishda uyquga ketadigan yirik o‘rmon hayvoni."], [9, "FIL", "Quruqlikdagi eng katta hayvon."], [10, "KIT", "Dunyodagi eng katta hayvon, okeanda yashaydi."]]}, {"title": "Koinot sirlari", "h": 12, "w": 12, "cells": [[null, null, null, null, "K", null, null, null, null, null, null, null], [null, null, null, null, "O", null, "Q", "U", "Y", "O", "SH", null], [null, null, "M", null, "M", null, null, null, "U", null, null, null], [null, "T", "E", "L", "E", "S", "K", "O", "P", null, null, null], [null, null, "R", null, "T", null, "O", null, "I", null, "O", null], [null, null, "K", null, "A", null, "S", "A", "T", "U", "R", "N"], [null, null, "U", null, null, null, "M", null, "E", null, "B", null], ["M", "A", "R", "S", null, null, "O", null, "R", null, "I", null], [null, null, "I", null, null, null, "N", null, null, null, "T", null], [null, "O", "Y", null, null, "R", "A", "K", "E", "T", "A", null], [null, null, null, null, null, null, "V", null, null, null, null, null], [null, "G", "A", "L", "A", "K", "T", "I", "K", "A", null, null]], "nums": {"0,4": 1, "1,6": 2, "1,8": 3, "2,2": 4, "3,1": 5, "3,6": 6, "4,10": 7, "5,6": 8, "7,0": 9, "9,1": 10, "9,5": 11, "11,1": 12}, "across": [[2, "QUYOSH", "Bizga eng yaqin yulduz."], [5, "TELESKOP", "Uzoqdagi yulduz va sayyoralarni kuzatish asbobi."], [8, "SATURN", "Chiroyli halqalari bilan mashhur sayyora."], [9, "MARS", "\"Qizil sayyora\" deb ataladi."], [10, "OY", "Yerning tabiiy yo‘ldoshi."], [11, "RAKETA", "Kosmosga uchiriladigan apparat."], [12, "GALAKTIKA", "Milliardlab yulduzlar to‘plami; biznikisi Somon yo‘li deyiladi."]], "down": [[1, "KOMETA", "Uzun yorqin dumli osmon jismi."], [3, "YUPITER", "Quyosh tizimidagi eng katta sayyora."], [4, "MERKURIY", "Quyoshga eng yaqin sayyora."], [6, "KOSMONAVT", "Kosmosga parvoz qiladigan inson."], [7, "ORBITA", "Sayyoraning Quyosh atrofida aylanib o‘tadigan yo‘li."]]}, {"title": "Inson tanasi", "h": 12, "w": 10, "cells": [[null, null, null, null, null, null, null, null, null, "S"], [null, null, null, null, null, null, null, null, null, "U"], [null, null, null, null, null, null, null, "Y", null, "Y"], [null, null, null, null, null, "M", null, "U", null, "A"], [null, null, null, null, "B", "U", "Y", "R", "A", "K"], [null, null, null, "J", null, "SH", null, "A", null, null], [null, null, "M", "I", "Y", "A", null, "K", "O‘", "Z"], [null, null, null, "G", null, "K", null, null, "P", null], [null, null, null, "A", null, null, null, null, "K", null], [null, "T", "E", "R", "I", null, "Q", null, "A", null], [null, "I", null, null, null, null, "O", null, null, null], ["O", "SH", "Q", "O", "Z", "O", "N", null, null, null]], "nums": {"0,9": 1, "2,7": 2, "3,5": 3, "4,4": 4, "5,3": 5, "6,2": 6, "6,7": 7, "6,8": 8, "9,1": 9, "9,6": 10, "11,0": 11}, "across": [[4, "BUYRAK", "Qonni tozalaydigan juft a’zo."], [6, "MIYA", "Fikrlash va xotira markazi."], [7, "KO‘Z", "Ko‘rish a’zosi."], [9, "TERI", "Tanamizni qoplab turuvchi eng katta a’zo."], [11, "OSHQOZON", "Ovqat hazm bo‘la boshlaydigan a’zo."]], "down": [[1, "SUYAK", "Skeletimiz shulardan tashkil topgan."], [2, "YURAK", "Qonni butun tanaga haydab beradigan a’zo."], [3, "MUSHAK", "Harakatlanishimizga yordam beradi, sport bilan kuchayadi."], [5, "JIGAR", "Ichki a’zolar orasida eng kattasi."], [8, "O‘PKA", "Nafas olish a’zosi."], [9, "TISH", "Ovqatni chaynaydi; kattalarda odatda 32 ta bo‘ladi."], [10, "QON", "Tomirlarda oqadigan qizil suyuqlik."]]}, {"title": "Mening O‘zbekistonim", "h": 13, "w": 12, "cells": [[null, null, null, null, "B", "U", "X", "O", "R", "O", null, null], [null, null, null, null, null, null, "I", null, null, null, null, null], [null, null, null, null, null, null, "V", null, null, "N", null, null], [null, null, null, null, null, "P", "A", "X", "T", "A", null, null], [null, null, null, null, "O", null, null, null, null, "V", null, null], [null, null, "S", "I", "R", "D", "A", "R", "Y", "O", null, null], [null, "CH", null, null, "O", null, "M", null, null, "I", null, null], ["Q", "I", "Z", "I", "L", "Q", "U", "M", null, "Y", null, null], [null, "M", null, null, null, null, "D", null, null, null, null, null], [null, "Y", null, "S", "A", "M", "A", "R", "Q", "A", "N", "D"], [null, "O", null, "O‘", null, null, "R", null, null, null, null, null], [null, "N", null, "M", null, null, "Y", null, null, null, null, null], [null, null, null, null, null, "T", "O", "SH", "K", "E", "N", "T"]], "nums": {"0,4": 1, "0,6": 2, "2,9": 3, "3,5": 4, "4,4": 5, "5,2": 6, "5,6": 7, "6,1": 8, "7,0": 9, "9,3": 10, "12,5": 11}, "across": [[1, "BUXORO", "Minorai Kalon joylashgan qadimiy shahar."], [4, "PAXTA", "\"Oq oltin\" deb ataladigan ekin."], [6, "SIRDARYO", "Norin va Qoradaryo qo‘shilishidan hosil bo‘ladigan daryo."], [9, "QIZILQUM", "O‘zbekistondagi eng katta cho‘l."], [10, "SAMARQAND", "Registon maydoni joylashgan qadimiy shahar."], [11, "TOSHKENT", "O‘zbekiston poytaxti."]], "down": [[2, "XIVA", "Ichan qal’a joylashgan shahar."], [3, "NAVOIY", "\"Xamsa\" asarini yozgan buyuk o‘zbek shoiri."], [5, "OROL", "Qurib borayotgan dengiz."], [7, "AMUDARYO", "O‘rta Osiyodagi eng sersuv daryo."], [8, "CHIMYON", "Toshkent viloyatidagi mashhur tog‘ dam olish maskani."], [10, "SO‘M", "O‘zbekistonning milliy puli."]]}, {"title": "Fan va kashfiyotlar", "h": 15, "w": 9, "cells": [[null, "U", "L", "U", "G‘", "B", "E", "K", null], ["X", null, null, null, null, null, null, "I", null], ["O", null, "K", "O", "M", "P", "A", "S", null], ["R", null, null, null, null, null, null, "L", null], ["A", null, null, "B", null, "A", "T", "O", "M"], ["Z", null, null, "E", null, null, null, "R", null], ["M", "I", "K", "R", "O", "S", "K", "O", "P"], ["I", null, null, "U", null, "I", null, "D", null], ["Y", null, null, "N", null, "N", null, null, null], [null, "E", "D", "I", "S", "O", "N", null, null], [null, null, null, "Y", null, null, "Y", null, null], [null, null, null, null, null, null, "U", null, null], [null, null, "E", "L", "E", "K", "T", "R", null], [null, null, null, null, null, null, "O", null, null], [null, null, null, "M", "A", "G", "N", "I", "T"]], "nums": {"0,1": 1, "0,7": 2, "1,0": 3, "2,2": 4, "4,3": 5, "4,5": 6, "6,0": 7, "6,5": 8, "9,1": 9, "9,6": 10, "12,2": 11, "14,3": 12}, "across": [[1, "ULUG‘BEK", "Samarqandda rasadxona qurdirgan olim va hukmdor."], [4, "KOMPAS", "Shimol tomonni ko‘rsatadigan asbob."], [6, "ATOM", "Moddaning juda kichik zarrachasi."], [7, "MIKROSKOP", "Juda mayda narsalarni kattalashtirib ko‘rsatadigan asbob."], [9, "EDISON", "Cho‘g‘lanma lampochkani takomillashtirgan amerikalik ixtirochi."], [11, "ELEKTR", "Chiroqni yoqadigan, televizorni ishlatadigan energiya."], [12, "MAGNIT", "Temir buyumlarni o‘ziga tortadi."]], "down": [[2, "KISLOROD", "Nafas olishimiz uchun zarur gaz."], [3, "XORAZMIY", "Algebra faniga asos solgan buyuk olim."], [5, "BERUNIY", "Abu Rayhon ... — Xorazmlik qomusiy olim."], [8, "SINO", "Abu Ali ibn ... — \"Tib qonunlari\" asari muallifi."], [10, "NYUTON", "Butun olam tortishish qonunini kashf etgan ingliz olimi."]]}, {"title": "Sport olamida", "h": 12, "w": 13, "cells": [["F", "U", "T", "B", "O", "L", null, null, "K", "U", "R", "A", "SH"], [null, null, "E", null, "L", null, null, null, null, null, null, null, "A"], [null, null, "N", null, "I", null, null, null, null, "D", null, null, "X"], [null, null, "N", null, "M", null, "B", null, "H", "A", "K", "A", "M"], [null, null, "I", null, "P", null, "A", null, null, "R", null, null, "A"], [null, null, "S", null, "I", null, "S", null, null, "V", null, null, "T"], [null, null, null, null, "A", null, "K", null, "B", "O", "K", "S", null], [null, null, null, null, "D", null, "E", null, null, "Z", null, "U", null], ["G", "I", "M", "N", "A", "S", "T", "I", "K", "A", null, "Z", null], [null, null, null, null, null, null, "B", null, null, "B", null, "I", null], ["V", "O", "L", "E", "Y", "B", "O", "L", null, "O", null, "SH", null], [null, null, null, null, null, null, "L", null, null, "N", null, null, null]], "nums": {"0,0": 1, "0,2": 2, "0,4": 3, "0,8": 4, "0,12": 5, "2,9": 6, "3,6": 7, "3,8": 8, "6,8": 9, "6,11": 10, "8,0": 11, "10,0": 12}, "across": [[1, "FUTBOL", "Har jamoada 11 o‘yinchi bo‘ladigan eng ommabop o‘yin."], [4, "KURASH", "O‘zbek milliy sport turi."], [8, "HAKAM", "O‘yin qoidalariga rioya qilinishini kuzatadi."], [9, "BOKS", "Maxsus qo‘lqop kiyib tushiladigan yakkakurash."], [11, "GIMNASTIKA", "Egiluvchanlik va chaqqonlik talab qiladigan sport turi."], [12, "VOLEYBOL", "To‘p qo‘l bilan to‘r ustidan oshiriladi, jamoada 6 o‘yinchi."]], "down": [[2, "TENNIS", "Raketka va to‘p bilan to‘r orqali o‘ynaladi."], [3, "OLIMPIADA", "Har 4 yilda o‘tkaziladigan eng yirik xalqaro musobaqa."], [5, "SHAXMAT", "64 katakli taxtada o‘ynaladigan aqliy o‘yin."], [6, "DARVOZABON", "Darvozani to‘pdan himoya qiluvchi o‘yinchi."], [7, "BASKETBOL", "To‘pni baland savatga tashlash o‘yini."], [10, "SUZISH", "Suvda o‘tkaziladigan sport turi."]]}, {"title": "Kasblar dunyosi", "h": 14, "w": 13, "cells": [[null, null, null, "O", "SH", "P", "A", "Z", null, null, null, null, "M"], [null, null, null, null, "I", null, null, null, null, null, "O‘", null, "U"], [null, null, null, null, "F", null, null, null, null, null, "Q", null, "H"], [null, null, null, null, "O", null, null, null, null, null, "I", null, "A"], ["A", null, null, null, "K", null, null, null, "S", null, "T", null, "N"], ["D", "E", "H", "Q", "O", "N", null, null, "A", null, "U", null, "D"], ["V", null, null, null, "R", null, "Q", "U", "R", "U", "V", "CH", "I"], ["O", null, null, null, null, null, null, null, "T", null, "CH", null, "S"], ["K", "U", "T", "U", "B", "X", "O", "N", "A", "CH", "I", null, null], ["A", null, null, "CH", null, null, null, null, "R", null, null, null, null], ["T", null, "D", "U", "R", "A", "D", "G", "O", "R", null, null, null], [null, null, null, "V", null, null, null, null, "SH", null, null, null, null], [null, "P", "O", "CH", "T", "A", "CH", "I", null, null, null, null, null], [null, null, null, "I", null, null, null, null, null, null, null, null, null]], "nums": {"0,3": 1, "0,4": 2, "0,12": 3, "1,10": 4, "4,0": 5, "4,8": 6, "5,0": 7, "6,6": 8, "8,0": 9, "8,3": 10, "10,2": 11, "12,1": 12}, "across": [[1, "OSHPAZ", "Mazali taomlar tayyorlaydi."], [7, "DEHQON", "Yerga ishlov berib, hosil yetishtiradi."], [8, "QURUVCHI", "Uy va binolar quradi."], [9, "KUTUBXONACHI", "Kitoblarni saqlaydi va o‘quvchilarga beradi."], [11, "DURADGOR", "Yog‘ochdan stol, stul, eshik yasaydi."], [12, "POCHTACHI", "Xat va jo‘natmalarni yetkazib beradi."]], "down": [[2, "SHIFOKOR", "Bemorlarni davolaydi."], [3, "MUHANDIS", "Mashina, ko‘prik va binolarni loyihalaydi."], [4, "O‘QITUVCHI", "Maktabda bolalarga bilim beradi."], [5, "ADVOKAT", "Sudda insonlarning huquqini himoya qiladi."], [6, "SARTAROSH", "Soch oladi va turmaklaydi."], [10, "UCHUVCHI", "Samolyotni boshqaradi."]]}, {"title": "Qiziqarli matematika", "h": 12, "w": 12, "cells": [[null, null, "R", "A", "D", "I", "U", "S", null, null, null, "K"], [null, null, null, null, null, null, "CH", null, null, null, null, "V"], ["B", null, null, null, "K", "U", "B", null, null, null, null, "A"], ["O‘", null, null, null, "O‘", null, "U", null, null, null, null, "D"], ["L", null, null, null, "P", "E", "R", "I", "M", "E", "T", "R"], ["I", null, "Y", null, "A", null, "CH", null, "I", null, null, "A"], ["N", null, "I", null, "Y", null, "A", null, "L", null, null, "T"], ["M", null, "G‘", null, "T", null, "K", null, "L", null, null, null], ["A", "Y", "I", "R", "M", "A", null, null, "I", null, null, null], [null, null, "N", null, "A", null, null, "N", "O", "L", null, null], [null, null, "D", null, null, null, null, null, "N", null, null, null], ["D", "O", "I", "R", "A", null, null, null, null, null, null, null]], "nums": {"0,2": 1, "0,6": 2, "0,11": 3, "2,0": 4, "2,4": 5, "4,4": 6, "4,8": 7, "5,2": 8, "8,0": 9, "9,7": 10, "11,0": 11}, "across": [[1, "RADIUS", "Aylana markazidan uning chizig‘igacha bo‘lgan masofa."], [5, "KUB", "Oltita teng kvadrat yog‘i bo‘lgan jism."], [6, "PERIMETR", "Shakl barcha tomonlari uzunliklarining yig‘indisi."], [9, "AYIRMA", "Ayirish amalining natijasi."], [10, "NOL", "Hech qanday miqdorni bildirmaydigan son."], [11, "DOIRA", "Aylana bilan chegaralangan yassi shakl."]], "down": [[2, "UCHBURCHAK", "Uchta tomoni va uchta burchagi bor shakl."], [3, "KVADRAT", "To‘rt tomoni teng, barcha burchaklari to‘g‘ri bo‘lgan shakl."], [4, "BO‘LINMA", "Bo‘lish amalining natijasi."], [5, "KO‘PAYTMA", "Ko‘paytirish amalining natijasi."], [7, "MILLION", "Birdan keyin oltita nol yoziladigan son."], [8, "YIG‘INDI", "Qo‘shish amalining natijasi."]]}, {"title": "Tabiat mo‘jizalari", "h": 12, "w": 11, "cells": [[null, null, null, null, "K", "A", "M", "A", "L", "A", "K"], [null, null, null, null, null, null, null, null, "O", null, null], [null, null, null, null, null, null, null, null, "L", null, null], [null, null, null, null, null, null, null, "B", "A", "R", "G"], [null, null, null, "SH", null, null, null, "U", null, null, null], [null, null, null, "A", null, "V", "U", "L", "Q", "O", "N"], [null, "Y", null, "M", null, null, null, "U", null, null, null], ["F", "O", "T", "O", "S", "I", "N", "T", "E", "Z", null], [null, "M", null, "L", null, "L", null, null, null, null, null], [null, "G‘", null, null, null, "D", null, "Q", null, null, null], [null, "I", null, null, "CH", "I", "N", "O", "R", null, null], ["U", "R", "U", "G‘", null, "Z", null, "R", null, null, null]], "nums": {"0,4": 1, "0,8": 2, "3,7": 3, "4,3": 4, "5,5": 5, "6,1": 6, "7,0": 7, "7,5": 8, "9,7": 9, "10,4": 10, "11,0": 11}, "across": [[1, "KAMALAK", "Yomg‘irdan keyin osmonda paydo bo‘ladigan rang-barang yoy."], [3, "BARG", "Kuzda sarg‘ayib to‘kiladi."], [5, "VULQON", "Ichidan qaynoq lava otilib chiqadigan tog‘."], [7, "FOTOSINTEZ", "O‘simliklarning quyosh nuri yordamida oziq hosil qilishi."], [10, "CHINOR", "Yuzlab yil yashaydigan ulkan soyali daraxt."], [11, "URUG‘", "Yangi o‘simlik undan unib chiqadi."]], "down": [[2, "LOLA", "Bahorda adirlarni qizilga bezaydigan gul."], [3, "BULUT", "Osmonda suzib yuradigan suv tomchilari to‘plami."], [4, "SHAMOL", "Havoning harakati."], [6, "YOMG‘IR", "Bulutdan tomchilab yog‘adigan suv."], [8, "ILDIZ", "O‘simlikni yerda tutib, suv shimib oladigan qismi."], [9, "QOR", "Qishda yog‘adigan oppoq parchalar."]]}, {"title": "Transport olami", "h": 14, "w": 11, "cells": [["A", "E", "R", "O", "P", "O", "R", "T", null, null, null], ["V", null, null, null, null, null, null, null, null, null, "H"], ["T", "A", "K", "S", "I", null, null, "K", "E", "M", "A"], ["O", null, null, "V", null, null, null, null, null, null, "Y"], ["B", null, "V", "E", "L", "O", "S", "I", "P", "E", "D"], ["U", null, null, "T", null, null, null, null, null, null, "O"], ["S", "A", "M", "O", "L", "Y", "O", "T", null, null, "V"], [null, null, null, "F", null, null, null, null, null, null, "CH"], [null, null, null, "O", null, "P", null, null, null, null, "I"], [null, "V", "E", "R", "T", "O", "L", "Y", "O", "T", null], [null, null, null, null, null, "Y", null, null, null, null, null], [null, null, null, null, "M", "E", "T", "R", "O", null, null], [null, null, null, null, null, "Z", null, null, null, null, null], [null, null, "G‘", "I", "L", "D", "I", "R", "A", "K", null]], "nums": {"0,0": 1, "1,10": 2, "2,0": 3, "2,3": 4, "2,7": 5, "4,2": 6, "6,0": 7, "8,5": 8, "9,1": 9, "11,4": 10, "13,2": 11}, "across": [[1, "AEROPORT", "Samolyotlar uchib ketadigan va qo‘nadigan joy."], [3, "TAKSI", "Haq to‘lab, kerakli manzilga olib boradigan yengil mashina."], [5, "KEMA", "Dengiz va daryolarda suzadigan katta transport."], [6, "VELOSIPED", "Pedal bosib haydaladigan ikki g‘ildirakli transport."], [7, "SAMOLYOT", "Osmonda uchadigan qanotli transport."], [9, "VERTOLYOT", "Tepasidagi parraklari aylanib uchadigan apparat."], [10, "METRO", "Yer ostida yuradigan poyezd; Toshkentda 1977-yilda ochilgan."], [11, "G‘ILDIRAK", "Mashinaning aylanib yuradigan dumaloq qismi."]], "down": [[1, "AVTOBUS", "Ko‘p yo‘lovchini bekatdan bekatga tashiydigan katta mashina."], [2, "HAYDOVCHI", "Mashinani boshqaradigan kishi."], [4, "SVETOFOR", "Qizil, sariq va yashil chiroqli yo‘l chorrahasidagi qurilma."], [8, "POYEZD", "Relslar ustida yuradigan uzun transport."]]}];
+const Q = {"topishmoq": [{"t": "Tabiat hodisalari", "qs": [["Bir parcha patir, olamga yetar.", "Oy", "Quyosh", "Bulut", ""], ["Hamma joyni yoritadi, isitadi, lekin unga tik qarab bo‘lmaydi.", "Quyosh", "Oy", "Chiroq", ""], ["Ko‘zga ko‘rinmaydi, daraxtlarni tebratadi, bayroqlarni hilpiratadi.", "Shamol", "Yomg‘ir", "Quyosh", ""], ["Osmondan tomchi-tomchi tushadi, yerni sug‘oradi.", "Yomg‘ir", "Qor", "Shamol", ""], ["Oppoq ko‘rpa — qishda yerni yopadi, bahorda eriydi.", "Qor", "Bulut", "Tuman", ""], ["Yomg‘irdan keyin osmonda yetti rangli ko‘prik paydo bo‘ladi.", "Kamalak", "Chaqmoq", "Shafaq", ""], ["Osmonda avval chaqnaydi, so‘ng gumburlab ovoz beradi.", "Momaqaldiroq", "Shamol", "Do‘l", ""], ["Ertalab o‘t-o‘lanlarda marjondek yaltiraydi, quyosh chiqsa yo‘qoladi.", "Shudring", "Qor", "Muz", ""], ["Qishda daryoni oynadek qoplaydi, bahorda eriydi.", "Muz", "Qor", "Tuman", ""], ["Kechasi osmonda son-sanoqsiz chiroqlar yonadi.", "Yulduzlar", "Oy", "Chaqmoq", ""]]}, {"t": "Hayvonlar va qushlar", "qs": [["Uzun quloq, kalta dum, sabzi yeydi, sakrab yuradi.", "Quyon", "Sichqon", "Mushuk", ""], ["Uyini ustida ko‘tarib yuradi, hech qachon shoshmaydi.", "Toshbaqa", "Kirpi", "Qurbaqa", ""], ["Ignalari bor, lekin tikuvchi emas.", "Kirpi", "Toshbaqa", "Baliq", ""], ["Kunduzi uxlaydi, kechasi ov qiladi, ko‘zlari katta-katta.", "Boyo‘g‘li", "Qarg‘a", "Kaptar", ""], ["Tumshug‘i bilan daraxtni taqillatib, qurt topadi.", "Qizilishton", "Chumchuq", "Laylak", ""], ["Dumi bilan izini supuradi, tovuqxonaga yashirincha kiradi.", "Tulki", "Bo‘ri", "It", ""], ["Qishda inida uxlaydi, yozda asal izlaydi.", "Ayiq", "Bo‘ri", "Sher", ""], ["Uyini bir o‘zi to‘qiydi, to‘riga pashsha tushadi.", "O‘rgimchak", "Chumoli", "Asalari", ""], ["Bo‘yni uzun, oyog‘i uzun, daraxt uchidagi barglarni yeydi.", "Jirafa", "Tuya", "Ot", ""], ["Boshida qizil toji bor, tongda hammani uyg‘otadi.", "Xo‘roz", "Tovuq", "O‘rdak", ""]]}, {"t": "Uydagi buyumlar", "qs": [["Tishi bor, lekin tishlamaydi — sochni tartibga soladi.", "Taroq", "Qaychi", "Arra", ""], ["Ikki halqa, ikki uch, o‘rtasida mix.", "Qaychi", "Ko‘zoynak", "Ombir", ""], ["Bitta ko‘zi bor, ortidan ipni ergashtiradi.", "Igna", "Tugma", "Qalam", ""], ["Kechayu kunduz yuradi, lekin joyidan jilmaydi.", "Soat", "Eshik", "Telefon", ""], ["Unga qarasang — o‘zingni ko‘rasan.", "Ko‘zgu", "Deraza", "Rasm", ""], ["Tugmani bossang yonadi, xonani yoritadi.", "Chiroq", "Muzlatgich", "Soat", ""], ["O‘zi sovuq, ichidagi ovqatni buzilishdan saqlaydi.", "Muzlatgich", "Pech", "Choynak", ""], ["Ichida suv qaynaydi, og‘zidan bug‘ chiqadi, choy uchun suv isitadi.", "Choynak", "Qozon", "Piyola", ""], ["Ochsang — ichkariga kirasan, yopsang — tashqarida qolasan.", "Eshik", "Deraza", "Shkaf", ""], ["Yomg‘ir yog‘sa, boshing ustida ochiladi.", "Soyabon", "Do‘ppi", "Ko‘rpa", ""]]}, {"t": "Meva va sabzavotlar", "qs": [["Qizil, dumaloq, Nyutonning boshiga tushgani aytiladi.", "Olma", "Anor", "Shaftoli", ""], ["Terisi qattiq, ichida yuzlab qizil donachalar.", "Anor", "Uzum", "Olcha", ""], ["Yer ostida o‘sadi, uzun, to‘q sariq, quyon uni yaxshi ko‘radi.", "Sabzi", "Kartoshka", "Lavlagi", ""], ["Uni kesgan odamni yig‘latadi.", "Piyoz", "Pomidor", "Bodring", ""], ["Usti yashil, ichi qizil, urug‘i qora, yozda chanqoqni bosadi.", "Tarvuz", "Qovun", "Bodring", ""], ["Shoxlarda shingil-shingil osilib turadi, undan mayiz qilinadi.", "Uzum", "Olcha", "Tut", ""], ["Sariq, egilgan, issiq mamlakatlarda o‘sadi, maymunlar yaxshi ko‘radi.", "Banan", "Limon", "Nok", ""], ["Sariq va nordon, choyga solinadi.", "Limon", "Apelsin", "Olma", ""], ["Yer ostida o‘sadi, undan qovurma va pyure tayyorlanadi.", "Kartoshka", "Sabzi", "Piyoz", ""], ["Yashil, uzunchoq, sirti g‘adir-budur, salat va tuzlamaga ishlatiladi.", "Bodring", "Qovoq", "Baqlajon", ""]]}, {"t": "Maktab buyumlari", "qs": [["Oq dala, qora urug‘ — qo‘l bilan ekiladi, ko‘z bilan teriladi.", "Xat (yozuv)", "Kitob", "Daftar", ""], ["Xatolarni o‘chiradi, o‘zi esa kichrayib boradi.", "O‘chirg‘ich", "Qalam", "Chizg‘ich", ""], ["Uchi o‘tkirlanadi, yozgan sari qisqarib boradi.", "Qalam", "Ruchka", "Chizg‘ich", ""], ["To‘g‘ri chiziq chizishga yordam beradi, ustida raqamlar bor.", "Chizg‘ich", "Sirkul", "Daftar", ""], ["Varaqlari bor, lekin daraxt emas; ichida ertaklar yashaydi.", "Kitob", "Sumka", "Albom", ""], ["Doskaga yozadi, o‘zi oq, izi ham oq.", "Bo‘r", "Qalam", "Bo‘yoq", ""], ["Yelkada yuradi, ichida kitob va daftarlar.", "Portfel", "Qalamdon", "Javon", ""], ["Dunyoning hamma mamlakatlari unda, aylantirsang aylanadi.", "Globus", "Xarita", "Kompas", ""], ["Qo‘ng‘iroq chalinsa, hamma sinfdan chiqib dam oladi.", "Tanaffus", "Dars", "Imtihon", ""], ["Bir oyog‘ini qadab, ikkinchisi bilan aylana chizadi.", "Sirkul", "Chizg‘ich", "Uchburchak", ""]]}], "maqol": [{"t": "Ilm va bilim", "qs": [["Bilagi zo‘r birni yiqar, …", "bilimi zo‘r mingni yiqar.", "kuchi zo‘r ko‘pni yiqar.", "aqli zo‘r o‘zini yiqar.", ""], ["Ilm — baxt keltirar, …", "bilim — taxt keltirar.", "dangasalik — g‘am keltirar.", "kitob — boylik keltirar.", ""], ["Ilmsiz bir yashar, …", "ilmli ming yashar.", "ilmli o‘n yashar.", "ilmli tez yashar.", ""], ["Ilm olish — …", "igna bilan quduq qazish.", "suvdan baliq tutish.", "tog‘ga yugurib chiqish.", "Ilm sabr va mehnat bilan, asta-sekin olinadi."], ["Bilmaganini so‘rab o‘rgangan — olim, …", "orlanib so‘ramagan — o‘ziga zolim.", "so‘ramagan — eng dono.", "kitob o‘qimagan — hokim.", ""], ["Olim bo‘lsang, …", "olam seniki.", "kitob seniki.", "maktab seniki.", ""], ["Oz-oz o‘rganib dono bo‘lur, …", "qatra-qatra yig‘ilib daryo bo‘lur.", "ko‘p-ko‘p uxlab dangasa bo‘lur.", "sekin-sekin yurib charchoq bo‘lur.", ""], ["Ustoz — …", "otangdek ulug‘.", "do‘stingdek yaqin.", "akangdek kuchli.", ""], ["Ilmli kishi — …", "mevali daraxt.", "baland tog‘.", "oqar suv.", ""], ["Ilm — …", "aql chirog‘i.", "tog‘ cho‘qqisi.", "yo‘l xaritasi.", ""]]}, {"t": "Mehnat va hunar", "qs": [["Mehnat, mehnatning tagi — …", "rohat.", "boylik.", "charchoq.", ""], ["Erta turgan yigitning …", "rizqi ortar.", "uyqusi ortar.", "do‘sti ortar.", ""], ["Bugungi ishni …", "ertaga qo‘yma.", "kechqurunga qoldir.", "do‘stingga topshir.", ""], ["Dangasaga ish buyursang, …", "senga aql o‘rgatar.", "darrov bajarar.", "rahmat aytar.", ""], ["Ko‘z qo‘rqoq, …", "qo‘l botir.", "oyoq tez.", "til uzun.", "Ish katta ko‘rinsa ham, boshlasang — qo‘l uddalaydi."], ["Ish ishtaha ochar, …", "dangasa ishdan qochar.", "ovqat kuch berar.", "uyqu charchoq olar.", ""], ["Hunarli kishi …", "xor bo‘lmas.", "boy bo‘lmas.", "uyda o‘tirmas.", ""], ["Yetti o‘lchab, …", "bir kes.", "yetti kes.", "o‘n kes.", "Ishni boshlashdan oldin yaxshilab o‘ylab ol."], ["Ishyoqmas — …", "ish tanlar.", "ish qilar.", "ish berar.", ""], ["Nima eksang, …", "shuni o‘rasan.", "boshqasi unadi.", "hammasi quriydi.", ""]]}, {"t": "Do‘stlik va ahillik", "qs": [["Do‘st achitib gapirar, …", "dushman — kuldirib.", "dushman — yig‘latib.", "qo‘shni — jim turib.", "Haqiqiy do‘st kamchilikni yuzingga aytadi."], ["Do‘st boshga qarar, …", "dushman — oyoqqa.", "dushman — qo‘lga.", "qo‘shni — uyga.", ""], ["Do‘st mingta bo‘lsa ham oz, …", "dushman bitta bo‘lsa ham ko‘p.", "dushman yuzta bo‘lsa ham oz.", "qo‘shni bitta bo‘lsa yetar.", ""], ["Eski do‘st dushman bo‘lmas, …", "eski dushman do‘st bo‘lmas.", "yangi do‘st tez topilar.", "eski uy yangi bo‘lmas.", ""], ["Yaxshi bilan yursang, yetarsan murodga, …", "yomon bilan yursang, qolarsan uyatga.", "yomon bilan yursang, yetarsan boylikka.", "yolg‘iz yursang, borarsan uyingga.", ""], ["Birlashgan o‘zar, …", "birlashmagan to‘zar.", "birlashmagan o‘ynar.", "yolg‘iz yugurar.", ""], ["Qo‘shning tinch — …", "sen tinch.", "ko‘cha tinch.", "uying issiq.", ""], ["Yolg‘iz otning changi chiqmas, …", "chang chiqsa ham, dong chiqmas.", "chiqsa ham tez yo‘qolar.", "yugursa ham charchamas.", ""], ["Do‘stingni ayt, …", "kimligingni aytaman.", "uyingni topaman.", "yoshingni bilaman.", ""], ["Tuz ichib, …", "tuzluqqa tupurma.", "suv ichib qayt.", "non yeb ket.", "Senga yaxshilik qilgan odamga yomonlik qilma."]]}, {"t": "Vatan va oila", "qs": [["Kishi yurtida sulton bo‘lguncha, …", "o‘z yurtingda cho‘pon bo‘l.", "o‘z yurtingda mehmon bo‘l.", "dengizda baliqchi bo‘l.", ""], ["Ona yurting — …", "oltin beshiging.", "kumush uying.", "katta bog‘ing.", ""], ["Bulbul chamanni sevar, …", "odam — Vatanni.", "qarg‘a — qishni.", "baliq — daryoni.", ""], ["Ota rozi — …", "Xudo rozi.", "hamma rozi.", "qo‘shni rozi.", ""], ["Onaning qalbi bolada, …", "bolaning qalbi dalada.", "bolaning qalbi onada.", "otaning qalbi uyda.", ""], ["Oltin olma, …", "duo ol.", "kumush ol.", "kitob ol.", ""], ["Qush uyasida …", "ko‘rganini qiladi.", "uxlaganini qiladi.", "qo‘shiq aytadi.", "Bola oilada ko‘rgan odatlarini takrorlaydi."], ["Ona yurting omon bo‘lsa, …", "rangi ro‘ying somon bo‘lmas.", "uying doim issiq bo‘lar.", "bog‘ing gullab-yashnar.", ""], ["Bolali uy — bozor, …", "bolasiz uy — mozor.", "bolasiz uy — saroy.", "mehmonli uy — to‘y.", ""], ["Vatanni sevmoq — …", "iymondandir.", "boylikdandir.", "hunardandir.", ""]]}, {"t": "Odob va so‘z", "qs": [["Yaxshi so‘z — jon ozig‘i, …", "yomon so‘z — bosh qozig‘i.", "yomon so‘z — tez unutilar.", "shirin so‘z — bol.", ""], ["Tig‘ yarasi bitar, …", "til yarasi bitmas.", "til yarasi tez bitar.", "qo‘l yarasi bitmas.", "Qattiq so‘z pichoq jarohatidan ham uzoqroq og‘ritadi."], ["Avval o‘yla, …", "keyin so‘yla.", "keyin uxla.", "keyin o‘yna.", ""], ["Kattaga hurmatda, …", "kichikka izzatda bo‘l.", "kichikka qattiq bo‘l.", "o‘zingga e’tiborli bo‘l.", ""], ["Odobni …", "odobsizdan o‘rgan.", "kitobdan o‘rgan.", "do‘stingdan o‘rgan.", "Odobsizning qilig‘ini ko‘rib, unday qilmaslikni o‘rgan."], ["Yolg‘onchining uyi yonibdi, …", "hech kim ishonmabdi.", "hamma yordamga kelibdi.", "o‘t o‘chiruvchilar kelibdi.", ""], ["Sabr tagi — …", "sariq oltin.", "kumush tanga.", "shirin bol.", ""], ["Yaxshi gap bilan …", "ilon inidan chiqar.", "qush osmonga uchar.", "suv tog‘ga chiqar.", ""], ["Shoshilgan ishga …", "shayton aralashar.", "omad kulib boqar.", "do‘st yordam berar.", ""], ["O‘zingga ravo ko‘rmaganni …", "o‘zgaga ravo ko‘rma.", "do‘stingga sovg‘a qil.", "ertaga qoldir.", ""]]}], "mantiq": [{"t": "Sonlar ketma-ketligi", "qs": [["2, 4, 6, 8, … Keyingi son qaysi?", "10", "12", "9", "Har safar 2 qo‘shiladi."], ["1, 3, 5, 7, … Keyingi son qaysi?", "9", "8", "10", "Ketma-ket toq sonlar: har safar 2 qo‘shiladi."], ["5, 10, 15, 20, … Keyingi son qaysi?", "25", "30", "22", "Har safar 5 qo‘shiladi."], ["1, 2, 4, 8, … Keyingi son qaysi?", "16", "10", "12", "Har bir son oldingisidan 2 baravar katta."], ["100, 90, 80, 70, … Keyingi son qaysi?", "60", "65", "50", "Har safar 10 ayriladi."], ["1, 4, 9, 16, … Keyingi son qaysi?", "25", "20", "24", "Bular sonlarning kvadratlari: 1·1, 2·2, 3·3, 4·4, 5·5."], ["3, 6, 12, 24, … Keyingi son qaysi?", "48", "36", "30", "Har bir son 2 ga ko‘paytiriladi."], ["1, 1, 2, 3, 5, 8, … Keyingi son qaysi?", "13", "11", "12", "Har bir son oldingi ikkitasining yig‘indisi: 5 + 8 = 13."], ["2, 5, 8, 11, … Keyingi son qaysi?", "14", "13", "15", "Har safar 3 qo‘shiladi."], ["81, 27, 9, 3, … Keyingi son qaysi?", "1", "0", "2", "Har bir son 3 ga bo‘linadi."]]}, {"t": "Mantiqiy masalalar", "qs": [["Oilada 3 aka-uka bor, har birining bittadan singlisi bor. Oilada jami nechta bola bor?", "4 ta", "6 ta", "3 ta", "Singil uchalasi uchun bitta: 3 aka-uka + 1 singil = 4."], ["Ali Validan baland, Vali Hasandan baland. Eng past kim?", "Hasan", "Ali", "Vali", "Ali > Vali > Hasan."], ["Savatda 5 ta olma bor edi. 5 bolaga bittadan berildi, lekin savatda bitta olma qoldi. Bu qanday bo‘ldi?", "Oxirgi bolaga olma savati bilan berildi", "Bir bola olma olmadi", "Olmalar ikkiga bo‘lindi", ""], ["G‘isht 1 kg va yana yarim g‘isht og‘irligida. Bitta g‘isht necha kg?", "2 kg", "1,5 kg", "1 kg", "Yarim g‘isht 1 kg ga teng bo‘lsa, butun g‘isht 2 kg."], ["Poyezd 1 soatda 60 km yuradi. 3 soatda qancha yo‘l bosadi?", "180 km", "120 km", "63 km", "60 × 3 = 180."], ["Bitta tuxum 5 daqiqada qaynaydi. 3 ta tuxum bitta qozonda birga necha daqiqada qaynaydi?", "5 daqiqada", "15 daqiqada", "10 daqiqada", "Tuxumlar bir vaqtda qaynaydi."], ["Har ikki qavat orasida bitta zinapoya bor. 1-qavatdan 5-qavatga chiqish uchun nechta zinapoyani bosib o‘tasiz?", "4 ta", "5 ta", "6 ta", "1→2, 2→3, 3→4, 4→5: jami 4 ta."], ["Har kuni 3 varaq o‘qisangiz, 30 varaqli kitobni necha kunda tugatasiz?", "10 kunda", "30 kunda", "3 kunda", "30 : 3 = 10."], ["Akam mendan 3 yosh katta. Men 10 yoshdaman. 5 yildan keyin akam necha yoshda bo‘ladi?", "18 yoshda", "13 yoshda", "15 yoshda", "Hozir akam 13 yoshda, 5 yildan keyin 18 da."], ["10 ta o‘quvchi har biri qolganlar bilan bir martadan qo‘l berib ko‘rishdi. Jami nechta qo‘l berish bo‘ldi?", "45 ta", "100 ta", "90 ta", "Har biri 9 kishi bilan ko‘rishadi: 10 × 9 = 90, har bir ko‘rishish ikki marta sanalgani uchun 90 : 2 = 45."]]}, {"t": "Hazil-savollar", "qs": [["Bir kilogramm paxta og‘irmi yoki bir kilogramm temir?", "Ikkalasi teng", "Temir", "Paxta", "Ikkalasi ham 1 kg."], ["Qaysi oyda 28 kun bor?", "Hamma oylarda", "Faqat fevralda", "Hech qaysisida", "Har bir oyda kamida 28 kun bor."], ["Xo‘roz tom tepasida tuxum qo‘ysa, tuxum qaysi tomonga dumalaydi?", "Xo‘roz tuxum qo‘ymaydi", "Chapga", "O‘ngga", "Tuxumni tovuq qo‘yadi."], ["Undan qancha ko‘p olsangiz, u shuncha kattalashadi. Bu nima?", "Chuqur", "Tosh", "Non", "Chuqurdan tuproq olgan sari u kattalashadi."], ["Qaysi savolga hech qachon «ha» deb javob berib bo‘lmaydi?", "«Uxlayapsanmi?»", "«Ovqat yeysanmi?»", "«Uydamisan?»", "Uxlayotgan odam javob bera olmaydi."], ["Uchta mushuk uchta sichqonni 3 daqiqada tutadi. 100 ta mushuk 100 ta sichqonni necha daqiqada tutadi?", "3 daqiqada", "100 daqiqada", "30 daqiqada", "Har bir mushuk bitta sichqonni 3 daqiqada tutadi."], ["Ikki ota va ikki o‘g‘il baliq ovladi. Har biri bittadan baliq tutdi, lekin jami 3 ta baliq bo‘ldi. Bu qanday?", "Ular — bobo, ota va nevara", "Bitta baliq qochib ketdi", "Bittasi baliq tutmadi", "Ota ham o‘g‘il, ham ota bo‘ladi — jami 3 kishi."], ["Shifokor «har yarim soatda bitta dori iching» dedi. 3 ta dori qancha vaqtga yetadi?", "1 soatga", "1,5 soatga", "2 soatga", "Birinchisi hozir, ikkinchisi 30 daqiqadan keyin, uchinchisi 1 soatdan keyin."], ["Nima yuqoriga ko‘tariladi, lekin hech qachon pastga tushmaydi?", "Yosh (inson yoshi)", "Havo shari", "Lift", "Yosh faqat oshib boradi."], ["Qaysi so‘z doim «noto‘g‘ri» yoziladi?", "«Noto‘g‘ri» so‘zining o‘zi", "Hamma so‘zlar", "Hech qaysi so‘z", "Hazil: «noto‘g‘ri» so‘zi har doim aynan shunday yoziladi."]]}, {"t": "Ortiqchasini top", "qs": [["Ortiqchasini toping: olma, nok, sabzi, olcha.", "Sabzi", "Nok", "Olcha", "Sabzi — sabzavot, qolganlari meva."], ["Ortiqchasini toping: it, mushuk, burgut, sigir.", "Burgut", "Mushuk", "Sigir", "Burgut — qush, qolganlari sut emizuvchilar."], ["Ortiqchasini toping: Toshkent, Samarqand, Buxoro, Amudaryo.", "Amudaryo", "Buxoro", "Samarqand", "Amudaryo — daryo, qolganlari shaharlar."], ["Ortiqchasini toping: kvadrat, uchburchak, doira, kub.", "Kub", "Doira", "Uchburchak", "Kub — hajmli jism, qolganlari yassi shakllar."], ["Ortiqchasini toping: 3, 5, 8, 7.", "8", "5", "7", "8 — juft son, qolganlari toq."], ["Ortiqchasini toping: dushanba, payshanba, iyul, juma.", "Iyul", "Payshanba", "Juma", "Iyul — oy nomi, qolganlari hafta kunlari."], ["Ortiqchasini toping: futbol, shaxmat, basketbol, voleybol.", "Shaxmat", "Basketbol", "Voleybol", "Shaxmat to‘psiz o‘ynaladi."], ["Qo‘l uchun qo‘lqop, oyoq uchun …", "Paypoq", "Shlyapa", "Sharf", ""], ["Baliq — suvda, qush — …", "Osmonda", "Tuproqda", "Qumda", ""], ["Kitob — o‘qish uchun, qalam — …", "Yozish uchun", "O‘lchash uchun", "Kesish uchun", ""]]}, {"t": "Vaqt va kalendar", "qs": [["Bir sutkada necha soat bor?", "24", "12", "60", ""], ["Bir soatda necha daqiqa bor?", "60", "100", "30", ""], ["Bugun chorshanba. 3 kundan keyin qaysi kun bo‘ladi?", "Shanba", "Juma", "Yakshanba", "Payshanba, juma, shanba."], ["Kabisa yilida fevral necha kun bo‘ladi?", "29", "28", "30", "Kabisa yili har 4 yilda keladi."], ["Bir yilda taxminan nechta hafta bor?", "52", "48", "60", "365 : 7 ≈ 52."], ["Dars soat 9:00 da boshlanib, 45 daqiqa davom etdi. Dars soat nechada tugadi?", "9:45 da", "10:00 da", "9:30 da", ""], ["Kecha dushanba edi. Ertaga qaysi kun?", "Chorshanba", "Seshanba", "Payshanba", "Bugun seshanba, demak ertaga chorshanba."], ["Bir asrda necha yil bor?", "100", "1000", "10", ""], ["Soatning daqiqa ko‘rsatkichi bir to‘liq aylanishga qancha vaqt sarflaydi?", "60 daqiqa", "12 daqiqa", "30 daqiqa", ""], ["Yanvar — yilning 1-oyi. Iyun nechanchi oy?", "6-oy", "7-oy", "5-oy", ""]]}], "fakt": [{"t": "Hayvonot olami", "qs": [["Qaysi hayvonning uchta yuragi bor?", "Sakkizoyoq", "Delfin", "Qurbaqa", "Sakkizoyoqning bitta asosiy va ikkita jabra yuragi bor."], ["Quruqlikdagi eng tez yuguradigan hayvon qaysi?", "Gepard", "Sher", "Ot", "Gepard qisqa masofada soatiga 100 km dan ortiq tezlikka erisha oladi."], ["Qaysi qush orqaga ham ucha oladi?", "Kolibri", "Burgut", "Laylak", "Kolibri qanotlarini juda tez qoqib, havoda bir joyda turishi va orqaga uchishi mumkin."], ["Fil bolasini onasi qancha vaqt qornida ko‘taradi?", "Taxminan 22 oy", "9 oy", "12 oy", "Fillarda bu muddat hayvonlar orasida eng uzunlaridan biri."], ["Qaysi hayvon tik turgan holda ham uxlay oladi?", "Ot", "Mushuk", "It", "Otlar oyoqlarini maxsus «qulflab», tik turib mudrashi mumkin."], ["Jirafaning tili qanday rangda?", "Qoramtir ko‘k-binafsha", "Pushti", "Sariq", "Qoramtir rang tilni quyosh nuridan himoya qiladi, deb taxmin qilinadi."], ["Pingvinlar asosan qayerda yashaydi?", "Janubiy yarim sharda", "Shimoliy qutbda", "Afrika cho‘lida", "Shimoliy qutbda (Arktikada) pingvinlar yashamaydi."], ["Chumoli o‘z vaznidan necha baravar og‘ir yukni ko‘tara oladi?", "10–50 baravar", "2 baravar", "1000 baravar", "Chumolilar o‘z kattaligiga nisbatan juda kuchli."], ["Qaysi hayvon terisining rangini o‘zgartira oladi?", "Xameleon", "Zebra", "Jirafa", ""], ["Ko‘k kitning yuragi taxminan qanchalik katta?", "Kichik avtomobildek", "Musht kattaligida", "Tarvuzdek", "Ko‘k kit — Yerdagi eng katta hayvon, yuragi ham juda ulkan."]]}, {"t": "Koinot", "qs": [["Quyosh nuri Yerga taxminan qancha vaqtda yetib keladi?", "8 daqiqada", "1 soniyada", "1 soatda", "Quyosh nuri Yergacha taxminan 8 daqiqa 20 soniyada yetib keladi."], ["Oyga birinchi bo‘lib qadam qo‘ygan inson kim?", "Neil Armstrong", "Yuriy Gagarin", "Alan Shepard", "Bu 1969-yilda sodir bo‘lgan."], ["Koinotga birinchi parvoz qilgan inson kim?", "Yuriy Gagarin", "Neil Armstrong", "Valentina Tereshkova", "Gagarin 1961-yil 12-aprelda koinotga uchgan."], ["Quyosh tizimida nechta sayyora bor?", "8 ta", "9 ta", "7 ta", "2006-yildan Pluton mitti sayyora deb hisoblanadi."], ["Quyosh tizimidagi eng issiq sayyora qaysi?", "Venera", "Merkuriy", "Mars", "Veneraning qalin atmosferasi issiqlikni ushlab qoladi, shuning uchun u Merkuriydan ham issiq."], ["Yer Quyosh atrofini bir marta to‘liq aylanib chiqishi uchun qancha vaqt ketadi?", "Taxminan 365 kun", "30 kun", "24 soat", "24 soatda esa Yer o‘z o‘qi atrofida aylanadi."], ["Oyda tovush eshitiladimi?", "Yo‘q, u yerda havo yo‘q", "Ha, juda baland", "Faqat kechasi", "Tovush tarqalishi uchun havo kerak."], ["Saturnning halqalari asosan nimadan iborat?", "Muz va tosh bo‘laklaridan", "Gazdan", "Oltindan", ""], ["Mars nima uchun qizil ko‘rinadi?", "Tuprog‘ida temir oksidi (zang) ko‘p", "Quyoshga juda yaqin", "Unda lava oqadi", ""], ["Yer bilan Oy orasidagi masofa taxminan qancha?", "384 ming km", "1 ming km", "150 million km", "150 million km — bu Yerdan Quyoshgacha bo‘lgan taxminiy masofa."]]}, {"t": "Inson tanasi", "qs": [["Katta yoshli odam tanasida nechta suyak bor?", "206 ta", "100 ta", "350 ta", ""], ["Tanadagi eng kichik suyak qayerda joylashgan?", "Quloqda", "Barmoqda", "Burunda", "Bu — o‘rta quloqdagi uzangi suyagi."], ["Yurak bir kunda taxminan necha marta uradi?", "100 mingga yaqin", "1 ming", "10 million", ""], ["Inson tanasining qariyb qancha qismi suvdan iborat?", "60% ga yaqin", "10%", "90%", ""], ["Har bir odamning barmoq izi qanday?", "Boshqalarnikidan farq qiladi", "Hammaniki bir xil", "Har yili o‘zgaradi", "Hatto egizaklarning ham barmoq izlari har xil."], ["Ko‘zimiz bir daqiqada taxminan necha marta pirpiraydi?", "15–20 marta", "1 marta", "200 marta", ""], ["Ingichka ichakning uzunligi taxminan qancha?", "6 metrga yaqin", "50 santimetr", "30 metr", ""], ["Chaqaloqlarning suyaklari kattalarnikiga qaraganda qanday?", "Ko‘proq — 270–300 ta", "Kamroq — 100 ta", "Bir xil", "O‘sish davomida ba’zi suyaklar bir-biriga qo‘shilib ketadi."], ["Tanadagi eng qattiq modda qaysi?", "Tish emali", "Suyak", "Tirnoq", ""], ["Soch bir oyda taxminan qancha o‘sadi?", "1–1,5 sm", "10 sm", "1 mm", ""]]}, {"t": "Dunyo bo‘ylab", "qs": [["Dunyodagi eng baland tog‘ cho‘qqisi qaysi?", "Everest (Jomolungma)", "Elbrus", "Kilimanjaro", "Uning balandligi 8 800 metrdan oshadi."], ["Eng katta okean qaysi?", "Tinch okeani", "Atlantika okeani", "Hind okeani", ""], ["Maydoni bo‘yicha eng katta davlat qaysi?", "Rossiya", "Xitoy", "AQSh", ""], ["Dunyodagi eng katta issiq cho‘l qaysi?", "Sahroi Kabir", "Qizilqum", "Gobi", "Sahroi Kabir Afrikaning shimolida joylashgan."], ["Afrikadagi eng uzun daryo qaysi?", "Nil", "Amazonka", "Volga", ""], ["Yer yuzida nechta materik bor?", "6 ta", "4 ta", "10 ta", "Yevrosiyo, Afrika, Shimoliy Amerika, Janubiy Amerika, Avstraliya va Antarktida."], ["Eng sovuq materik qaysi?", "Antarktida", "Yevrosiyo", "Afrika", ""], ["Mashhur Eyfel minorasi qaysi shaharda?", "Parijda", "Londonda", "Rimda", ""], ["Dunyodagi eng katta ko‘l qaysi?", "Kaspiy dengizi", "Baykal", "Orol", "Kaspiy dengizi aslida juda katta sho‘r ko‘l."], ["Dunyodagi eng chuqur ko‘l qaysi?", "Baykal", "Kaspiy dengizi", "Issiqko‘l", "Baykal ko‘lining chuqurligi 1 600 metrdan ortiq."]]}, {"t": "O‘zbekiston", "qs": [["O‘zbekistonda Mustaqillik kuni qachon nishonlanadi?", "1-sentabrda", "8-dekabrda", "21-martda", ""], ["O‘zbekiston bayrog‘ida nechta yulduz bor?", "12 ta", "7 ta", "15 ta", ""], ["Toshkent metrosi qachon ochilgan?", "1977-yilda", "1991-yilda", "2000-yilda", "Bu O‘rta Osiyodagi birinchi metro bo‘lgan."], ["O‘zbekistonning eng baland nuqtasi qaysi?", "Hazrati Sulton cho‘qqisi", "Chimyon tog‘i", "Nurota tog‘i", "Uning balandligi 4 600 metrdan oshadi."], ["O‘zbekiston tarkibida nechta viloyat bor?", "12 ta", "9 ta", "15 ta", "Bundan tashqari Qoraqalpog‘iston Respublikasi va Toshkent shahri ham bor."], ["Navro‘z bayrami qachon nishonlanadi?", "21-martda", "1-yanvarda", "9-mayda", ""], ["«Boburnoma» asarini kim yozgan?", "Zahiriddin Muhammad Bobur", "Alisher Navoiy", "Abdulla Qodiriy", ""], ["O‘zbekiston nechta davlat bilan chegaradosh?", "5 ta", "3 ta", "7 ta", "Qozog‘iston, Qirg‘iziston, Tojikiston, Afg‘oniston va Turkmaniston."], ["Ichan qal’a joylashgan Xiva shahri qaysi viloyatda?", "Xorazm viloyatida", "Buxoro viloyatida", "Navoiy viloyatida", ""], ["2009-yilda Toshkent necha yillik yubileyini nishonladi?", "2200 yillik", "500 yillik", "1000 yillik", ""]]}]};
+const COLS = ['#2e75b6','#e0712c','#4f9a3a','#8b4fc4','#d4a017','#d94141','#00939f','#3a63c4','#5aa13c','#c2185b'];
+const KEYS = [['A','B','D','E','F','G','H','I'],['J','K','L','M','N','O','P','Q'],['R','S','T','U','V','X','Y','Z'],['O‘','G‘','Sh','Ch','⌫']];
+const SECS = [
+  { id: 'kross', name: 'Krossvordlar', sub: '10 ta krossvord', col: '#2e75b6', icon: '<svg viewBox="0 0 36 36" fill="#fff"><rect x="2" y="12" width="10" height="10" rx="2"/><rect x="13" y="12" width="10" height="10" rx="2"/><rect x="24" y="12" width="10" height="10" rx="2"/><rect x="13" y="1" width="10" height="10" rx="2"/><rect x="13" y="23" width="10" height="10" rx="2"/></svg>' },
+  { id: 'topishmoq', name: 'Topishmoqlar', sub: '5 bo‘lim · 50 ta topishmoq', col: '#8b4fc4', icon: '<svg viewBox="0 0 36 36" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"><path d="M12 12a6 6 0 1 1 9 5c-2 1.2-3 2.4-3 4.5"/><circle cx="18" cy="28" r="1.6" fill="#fff"/></svg>' },
+  { id: 'maqol', name: 'Maqolni davom ettiring', sub: '5 bo‘lim · 50 ta maqol', col: '#e0712c', icon: '<svg viewBox="0 0 36 36" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"><path d="M6 8h24v16H16l-6 5v-5H6z"/><path d="M11 14h14M11 19h9" stroke-linecap="round"/></svg>' },
+  { id: 'mantiq', name: 'Mantiqiy savollar', sub: '5 bo‘lim · 50 ta savol', col: '#00939f', icon: '<svg viewBox="0 0 36 36" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 30h8M15 26h6M18 4a9 9 0 0 0-5 16.5c1 .8 1.5 2 1.5 3.5h7c0-1.5.5-2.7 1.5-3.5A9 9 0 0 0 18 4z"/></svg>' },
+  { id: 'fakt', name: 'Qiziq faktlar', sub: '5 bo‘lim · 50 ta savol', col: '#d94141', icon: '<svg viewBox="0 0 36 36" fill="#fff"><path d="M18 3l4.2 9.3 10.1 1.1-7.6 6.8 2.1 10L18 25.1 9.2 30.2l2.1-10-7.6-6.8 10.1-1.1z"/></svg>' }
+];
+const LABEL = { topishmoq: 'Topishmoq', maqol: 'Maqolni davom ettiring', mantiq: 'Mantiqiy savol', fakt: 'Bilasizmi?' };
+
+const SK = 'krossvord-bolalar-v1', QK = 'bilimdon-quiz-v1';
+let save = {}, qsave = {};
+try { save = JSON.parse(localStorage.getItem(SK)) || {}; } catch (e) { save = {}; }
+try { qsave = JSON.parse(localStorage.getItem(QK)) || {}; } catch (e) { qsave = {}; }
+const store = () => { try { localStorage.setItem(SK, JSON.stringify(save)); localStorage.setItem(QK, JSON.stringify(qsave)); } catch (e) {} };
+
+D.forEach(p => {
+  p.words = [];
+  const add = (list, dir) => list.forEach(([n, ans, clue]) => {
+    const key = Object.keys(p.nums).find(k => p.nums[k] === n);
+    let [r, c] = key.split(',').map(Number); const cells = [];
+    while (r < p.h && c < p.w && p.cells[r][c]) { cells.push([r, c]); dir === 'A' ? c++ : r++; }
+    p.words.push({ n, dir, cells, clue, ans });
+  });
+  add(p.across, 'A'); add(p.down, 'D');
+  p.total = p.cells.flat().filter(Boolean).length;
+});
+const st = i => save[i] || (save[i] = { e: {}, hints: 0, done: false, stars: 0 });
+const qst = (sec, i) => { qsave[sec] = qsave[sec] || {}; return qsave[sec][i] || (qsave[sec][i] = { best: 0, stars: 0 }); };
+const starStr = n => '<i>' + '★'.repeat(n) + '</i>' + '★'.repeat(3 - n);
+const esc = s => String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+const $ = id => document.getElementById(id);
+
+// ---------- ekranlar ----------
+let screen = 'home', curSec = null;
+function show(id) {
+  ['home', 'list', 'game', 'quiz'].forEach(x => $(x).classList.toggle('hide', x !== id));
+  $('win').classList.add('hide'); screen = id; window.scrollTo(0, 0);
+}
+function secStars(id) {
+  if (id === 'kross') return [D.reduce((a, p, i) => a + st(i).stars, 0), D.length * 3];
+  return [Q[id].reduce((a, s, i) => a + qst(id, i).stars, 0), Q[id].length * 3];
+}
+function home() {
+  let tot = 0, max = 0;
+  $('secs').innerHTML = SECS.map(s => {
+    const [a, m] = secStars(s.id); tot += a; max += m;
+    return `<button class="sec" data-s="${s.id}"><span class="ic" style="background:${s.col}">${s.icon}</span><span class="tx"><b>${esc(s.name)}</b><small>${esc(s.sub)}</small></span><span class="pr"><i>★</i> ${a}/${m}</span></button>`;
+  }).join('');
+  $('total').textContent = `★ ${tot} / ${max}`;
+  show('home');
+}
+$('secs').addEventListener('click', e => { const b = e.target.closest('.sec'); if (b) openList(b.dataset.s); });
+
+function openList(id) {
+  curSec = id; const S0 = SECS.find(s => s.id === id);
+  $('ltitle').textContent = S0.name;
+  if (id === 'kross') {
+    $('lnote').textContent = 'Mavzuni tanlang. Har bir krossvordda 12 ta savol.';
+    $('levels').innerHTML = D.map((p, i) => {
+      const s = st(i); const filled = Object.values(s.e).filter(Boolean).length;
+      const pct = s.done ? 100 : Math.round(filled / p.total * 100);
+      return `<button class="lv" data-i="${i}"><span class="no" style="background:${COLS[i % COLS.length]}">${i + 1}</span><b>${esc(p.title)}</b><div class="bar"><span style="width:${pct}%;background:${COLS[i % COLS.length]}"></span></div><span class="st">${starStr(s.stars)}</span></button>`;
+    }).join('');
+  } else {
+    $('lnote').textContent = 'Bo‘limni tanlang. Har birida 10 ta savol, har savolga 3 ta javob varianti.';
+    $('levels').innerHTML = Q[id].map((s, i) => {
+      const r = qst(id, i);
+      return `<button class="lv" data-i="${i}"><span class="no" style="background:${S0.col}">${i + 1}</span><b>${esc(s.t)}</b><small>${r.best ? 'Eng yaxshi natija: ' + r.best + '/10' : '10 ta savol'}</small><div class="bar"><span style="width:${r.best * 10}%;background:${S0.col}"></span></div><span class="st">${starStr(r.stars)}</span></button>`;
+    }).join('');
+  }
+  show('list');
+}
+$('levels').addEventListener('click', e => { const b = e.target.closest('.lv'); if (!b) return; curSec === 'kross' ? openCw(+b.dataset.i) : openQuiz(curSec, +b.dataset.i); });
+
+function goBack() {
+  if (!$('win').classList.contains('hide')) { $('win').classList.add('hide'); openList(curSec); return true; }
+  if (screen === 'game' || screen === 'quiz') { openList(curSec); return true; }
+  if (screen === 'list') { home(); return true; }
+  return false;
+}
+window.goBack = goBack;
+document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', goBack));
+
+// ---------- krossvord ----------
+let L = 0, P, S, sel = { r: 0, c: 0, dir: 'A' }, marks = {};
+const k = (r, c) => r + ',' + c;
+function wordAt(r, c, dir) { return P.words.find(w => w.dir === dir && w.cells.some(([a, b]) => a === r && b === c)); }
+function curWord() { return wordAt(sel.r, sel.c, sel.dir) || wordAt(sel.r, sel.c, sel.dir === 'A' ? 'D' : 'A'); }
+function openCw(i) {
+  L = i; P = D[i]; S = st(i); marks = {};
+  $('gtitle').innerHTML = `<small>${i + 1}-krossvord</small>${esc(P.title)}`;
+  const g = $('grid'); g.style.gridTemplateColumns = `repeat(${P.w},minmax(0,1fr))`;
+  g.style.maxWidth = Math.min(520, P.w * 44) + 'px';
+  let h = '';
+  for (let r = 0; r < P.h; r++) for (let c = 0; c < P.w; c++) {
+    const on = P.cells[r][c]; const n = P.nums[k(r, c)];
+    h += on ? `<div class="c on" data-r="${r}" data-c="${c}">${n ? `<span class="n">${n}</span>` : ''}<span class="l"></span></div>` : '<div class="c"></div>';
+  }
+  g.innerHTML = h;
+  const first = P.words.find(w => w.n === 1) || P.words[0];
+  sel = { r: first.cells[0][0], c: first.cells[0][1], dir: first.dir };
+  const firstEmpty = first.cells.find(([r, c]) => !S.e[k(r, c)]);
+  if (firstEmpty) { sel.r = firstEmpty[0]; sel.c = firstEmpty[1]; }
+  show('game'); draw();
+}
+function draw() {
+  const w = curWord(); if (w) sel.dir = w.dir;
+  const inW = new Set(w ? w.cells.map(([r, c]) => k(r, c)) : []);
+  document.querySelectorAll('#grid .on').forEach(el => {
+    const kk = k(el.dataset.r, el.dataset.c);
+    el.className = 'c on' + (kk === k(sel.r, sel.c) ? ' s' : inW.has(kk) ? ' w' : '') + (marks[kk] ? ' ' + marks[kk] : '') + (S.hl && S.hl[kk] ? ' hint' : '');
+    el.querySelector('.l').textContent = ({ SH: 'Sh', CH: 'Ch' })[S.e[kk]] || S.e[kk] || '';
+  });
+  if (w) { $('ctag').textContent = w.n + (w.dir === 'A' ? ' →' : ' ↓'); $('ctext').textContent = w.clue; }
+  const done = w2 => w2.cells.every(([r, c]) => S.e[k(r, c)] === P.cells[r][c]);
+  const li = (dir, t) => `<h3>${t}</h3>` + P.words.filter(x => x.dir === dir).map(x => `<button data-n="${x.n}" data-d="${dir}" class="${done(x) ? 'done' : ''}"><b>${x.n}.</b> ${esc(x.clue)}</button>`).join('');
+  $('lists').innerHTML = li('A', 'Gorizontal →') + li('D', 'Vertikal ↓');
+}
+$('grid').addEventListener('click', e => {
+  const el = e.target.closest('.on'); if (!el) return;
+  const r = +el.dataset.r, c = +el.dataset.c;
+  if (r === sel.r && c === sel.c) { const o = sel.dir === 'A' ? 'D' : 'A'; if (wordAt(r, c, o)) sel.dir = o; }
+  else { sel.r = r; sel.c = c; if (!wordAt(r, c, sel.dir)) sel.dir = sel.dir === 'A' ? 'D' : 'A'; }
+  draw();
+});
+$('dirb').addEventListener('click', () => { const o = sel.dir === 'A' ? 'D' : 'A'; if (wordAt(sel.r, sel.c, o)) { sel.dir = o; draw(); } });
+$('lists').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const w = P.words.find(x => x.n === +b.dataset.n && x.dir === b.dataset.d);
+  const t = w.cells.find(([r, c]) => !S.e[k(r, c)]) || w.cells[0];
+  sel = { r: t[0], c: t[1], dir: w.dir }; draw(); $('grid').scrollIntoView({ block: 'center' });
+});
+$('kb').innerHTML = KEYS.map(row => `<div class="kr">${row.map(x => `<button data-k="${x}" class="${x === '⌫' ? 'wide' : x.length > 1 ? 'dg' : ''}" aria-label="${x === '⌫' ? 'O‘chirish' : x}">${x}</button>`).join('')}</div>`).join('');
+$('kb').addEventListener('click', e => { const b = e.target.closest('button'); if (b) press(b.dataset.k); });
+function locked(kk) { return S.hl && S.hl[kk]; }
+function press(x) {
+  const w = curWord(); if (!w) return;
+  const idx = w.cells.findIndex(([r, c]) => r === sel.r && c === sel.c);
+  const kk = k(sel.r, sel.c);
+  if (x === '⌫') {
+    if (S.e[kk] && !locked(kk)) { delete S.e[kk]; delete marks[kk]; }
+    else if (idx > 0) { const [r, c] = w.cells[idx - 1]; sel.r = r; sel.c = c; const k2 = k(r, c); if (!locked(k2)) { delete S.e[k2]; delete marks[k2]; } }
+  } else {
+    if (!locked(kk)) { S.e[kk] = x.toUpperCase(); delete marks[kk]; }
+    if (idx < w.cells.length - 1) { const [r, c] = w.cells[idx + 1]; sel.r = r; sel.c = c; }
+  }
+  store(); draw(); checkWin();
+}
+function checkWin() {
+  for (let r = 0; r < P.h; r++) for (let c = 0; c < P.w; c++) if (P.cells[r][c] && S.e[k(r, c)] !== P.cells[r][c]) return;
+  if (S.done) return;
+  S.done = true; S.stars = S.hints === 0 ? 3 : S.hints <= 3 ? 2 : 1; store();
+  winBox('Barakalla!', S.stars, S.hints === 0 ? 'Hech qanday yordamsiz yechding!' : `Yordamdan ${S.hints} marta foydalanding.`,
+    L < D.length - 1 ? 'Keyingi krossvord' : '', () => openCw(L + 1), null);
+}
+$('chk').addEventListener('click', () => {
+  let bad = 0, empty = 0;
+  for (let r = 0; r < P.h; r++) for (let c = 0; c < P.w; c++) {
+    if (!P.cells[r][c]) continue; const kk = k(r, c);
+    if (!S.e[kk]) { empty++; continue; }
+    if (S.e[kk] === P.cells[r][c]) marks[kk] = 'good'; else { marks[kk] = 'bad'; bad++; }
+  }
+  draw();
+  $('ctext').textContent = bad ? `${bad} ta katakda xato bor — qizil kataklarni tuzat.` : empty ? `Hozircha xato yo‘q! Yana ${empty} ta katak qoldi.` : 'Hammasi to‘g‘ri!';
+  setTimeout(() => { for (const kk in marks) if (marks[kk] === 'good') delete marks[kk]; if (screen === 'game') draw(); }, 1800);
+});
+$('hint').addEventListener('click', () => {
+  const kk = k(sel.r, sel.c);
+  if (S.e[kk] === P.cells[sel.r][sel.c]) { $('ctext').textContent = 'Bu katak allaqachon to‘g‘ri. Boshqa katakni tanla.'; return; }
+  S.e[kk] = P.cells[sel.r][sel.c]; S.hl = S.hl || {}; S.hl[kk] = 1; S.hints++; delete marks[kk];
+  store(); draw(); checkWin();
+});
+let resetArm = 0;
+$('reset').addEventListener('click', () => {
+  if (!resetArm) { resetArm = 1; $('reset').textContent = 'Yana bosing'; setTimeout(() => { resetArm = 0; $('reset').textContent = 'Tozalash'; }, 2500); return; }
+  save[L] = { e: {}, hints: 0, done: false, stars: 0 }; store(); resetArm = 0; $('reset').textContent = 'Tozalash'; openCw(L);
+});
+document.addEventListener('keydown', e => {
+  if (screen !== 'game' || e.ctrlKey || e.metaKey) return;
+  if (e.key === 'Backspace') { e.preventDefault(); press('⌫'); return; }
+  const m = { ArrowRight: [0, 1], ArrowLeft: [0, -1], ArrowDown: [1, 0], ArrowUp: [-1, 0] }[e.key];
+  if (m) { e.preventDefault(); const r = sel.r + m[0], c = sel.c + m[1]; if (P.cells[r] && P.cells[r][c]) { sel.r = r; sel.c = c; sel.dir = m[0] ? 'D' : 'A'; if (!wordAt(r, c, sel.dir)) sel.dir = m[0] ? 'A' : 'D'; draw(); } return; }
+  if (/^[a-zA-Z]$/.test(e.key)) press(e.key.toUpperCase());
+});
+
+// ---------- viktorina ----------
+let QS = null, qi = 0, qok = 0, qSec = '', qIdx = 0, answered = false;
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function openQuiz(sec, i) {
+  qSec = sec; qIdx = i; QS = Q[sec][i]; qi = 0; qok = 0;
+  $('qtitle').innerHTML = `<small>${esc(SECS.find(s => s.id === sec).name)} · ${i + 1}-bo‘lim</small>${esc(QS.t)}`;
+  show('quiz'); renderQ();
+}
+function renderQ() {
+  answered = false;
+  const [q, a, b, c] = QS.qs[qi]; const col = SECS.find(s => s.id === qSec).col;
+  $('qnum').textContent = (qi + 1) + '/10';
+  $('qbar').style.width = (qi * 10) + '%';
+  $('qscore').textContent = '✓ ' + qok;
+  $('qlab').textContent = LABEL[qSec]; $('qlab').style.background = col;
+  $('qtext').textContent = q;
+  const opts = shuffle([a, b, c]);
+  $('opts').innerHTML = opts.map((o, j) => `<button class="opt" data-o="${esc(o)}"><span class="k">${'ABC'[j]}</span><span>${esc(o)}</span></button>`).join('');
+  $('fb').innerHTML = '';
+  window.scrollTo(0, 0);
+}
+$('opts').addEventListener('click', e => {
+  const b = e.target.closest('.opt'); if (!b || answered) return;
+  answered = true;
+  const [, a, , , ex] = QS.qs[qi]; const ok = b.dataset.o === a;
+  if (ok) qok++;
+  document.querySelectorAll('#opts .opt').forEach(x => { x.disabled = true; if (x.dataset.o === a) x.classList.add('right'); else if (x === b) x.classList.add('wrong'); });
+  $('qscore').textContent = '✓ ' + qok;
+  const last = qi === QS.qs.length - 1;
+  $('fb').innerHTML = `<div class="fb"><b>${ok ? 'To‘g‘ri! 🎉' : 'Afsus, noto‘g‘ri.'}</b>${ok ? '' : `<p>To‘g‘ri javob: <b>${esc(a)}</b></p>`}${ex ? `<p>${esc(ex)}</p>` : ''}</div><button class="nextq" id="nextq">${last ? 'Natijani ko‘rish' : 'Keyingi savol'}</button>`;
+  $('nextq').addEventListener('click', () => { if (last) finishQ(); else { qi++; renderQ(); } });
+  $('nextq').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+});
+function finishQ() {
+  $('qbar').style.width = '100%';
+  const stars = qok === 10 ? 3 : qok >= 8 ? 2 : qok >= 5 ? 1 : 0;
+  const r = qst(qSec, qIdx); r.best = Math.max(r.best, qok); r.stars = Math.max(r.stars, stars); store();
+  const msg = qok === 10 ? 'Hammasi to‘g‘ri — sen haqiqiy bilimdonsan!' : qok >= 8 ? 'Juda yaxshi natija!' : qok >= 5 ? 'Yaxshi! Yana bir bor urinib ko‘r.' : 'Qayta o‘ynab, natijani yaxshila!';
+  const hasNext = qIdx < Q[qSec].length - 1;
+  winBox(`${qok}/10`, stars, msg, hasNext ? 'Keyingi bo‘lim' : '', () => openQuiz(qSec, qIdx + 1), () => openQuiz(qSec, qIdx));
+}
+
+// ---------- natija oynasi ----------
+let onNext = null, onAgain = null;
+function winBox(title, stars, text, nextLabel, nextFn, againFn) {
+  $('wtitle').textContent = title; $('wstars').innerHTML = starStr(stars); $('wtext').textContent = text;
+  $('wnext').textContent = nextLabel; $('wnext').classList.toggle('hide', !nextLabel);
+  $('wagain').classList.toggle('hide', !againFn);
+  onNext = nextFn; onAgain = againFn;
+  $('win').classList.remove('hide'); if (stars) confetti();
+}
+$('wnext').addEventListener('click', () => { $('win').classList.add('hide'); onNext && onNext(); });
+$('wagain').addEventListener('click', () => { $('win').classList.add('hide'); onAgain && onAgain(); });
+$('wlist').addEventListener('click', () => openList(curSec));
+function confetti() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (let i = 0; i < 40; i++) {
+    const d = document.createElement('div'); d.className = 'conf';
+    d.style.left = Math.random() * 100 + 'vw'; d.style.background = COLS[i % COLS.length];
+    d.style.animationDelay = Math.random() * .6 + 's'; document.body.appendChild(d);
+    setTimeout(() => d.remove(), 2600);
+  }
+}
+
+home();
+}
+</script>
+</body>
+</html>
